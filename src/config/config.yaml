@@ -1,0 +1,26 @@
+opensearch:
+  index_name: documents-vector
+  knn:
+    value: 5
+    algo_param:
+      ef_search: 100
+
+  method:
+    name: hnsw
+    space_type: l2
+    engine: faiss
+    parameters:
+      ef_construction: 128
+      m: 16
+
+chunking:
+  size: 300
+  overlap: 30
+
+models:
+  folder_path: models
+  name: Llama-3.2-3B-Instruct-Q8_0.gguf
+
+embeddings:
+  folder_path: src/embedding/Llama-3-8B-fixed-special-embedding-Q8_0.gguf
+  vector_dimension: 209
